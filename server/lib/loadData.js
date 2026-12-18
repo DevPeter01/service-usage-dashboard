@@ -1,7 +1,11 @@
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { isValidRecord } from './validators.js';
 
-const DATA_PATH = './data/service-usage.json';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DATA_PATH = path.resolve(__dirname, '../data/service-usage.json');
 
 /**
  * Load the dataset, normalize service names in memory,
